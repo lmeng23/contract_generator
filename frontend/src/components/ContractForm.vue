@@ -56,11 +56,12 @@
       </el-form-item>
 
       <el-form-item label="运输方式:">
-        <el-select v-model="formData.deliveryMethod" placeholder="请选择运输方式" style="width: 100%;" filterable
-          :clearable="formData.templateType === 'buyer'" :allow-create="formData.templateType === 'buyer'">
-          <el-option v-if="formData.templateType === 'buyer'" label="双方协商" value="双方协商" />
+        <el-select v-model="formData.deliveryMethod" placeholder="请选择运输方式" style="width: 100%;" filterable clearable allow-create>
+          <el-option label="双方协商" value="双方协商" />
           <el-option label="由甲方到乙方仓库自提货" value="由甲方到乙方仓库自提货" />
-          <el-option v-if="formData.templateType === 'buyer'" label="乙方送到" value="乙方送到" />
+          <el-option label="乙方送到" value="乙方送到" />
+          <el-option label="甲方自提" value="甲方自提" />
+          <el-option label="乙方自提" value="乙方自提" />
         </el-select>
       </el-form-item>
 
