@@ -29,16 +29,6 @@
         <el-input v-model="formData.specialPrice" placeholder="不优惠留空" />
       </el-form-item>
 
-      <el-form-item label="运输方式:">
-        <el-select v-model="formData.deliveryMethod" placeholder="请选择运输方式" style="width: 100%;" filterable clearable allow-create>
-          <el-option label="双方协商" value="双方协商" />
-          <el-option label="由甲方到乙方仓库自提货" value="由甲方到乙方仓库自提货" />
-          <el-option label="乙方送到" value="乙方送到" />
-          <el-option label="甲方自提" value="甲方自提" />
-          <el-option label="乙方自提" value="乙方自提" />
-        </el-select>
-      </el-form-item>
-
       <el-form-item label="公司名称:" prop="companyName">
         <el-autocomplete v-model="formData.companyName" :fetch-suggestions="fetchSuggestions"
           placeholder="输入公司名称，自动补全相关信息 " :trigger-on-focus="false" @select="handleSelectCompany" value-key="name"
@@ -63,6 +53,16 @@
 
       <el-form-item label="银行账号:" prop="bankAccount">
         <el-input v-model="formData.bankAccount" />
+      </el-form-item>
+
+      <el-form-item label="运输方式:" prop="deliveryMethod">
+        <el-select v-model="formData.deliveryMethod" placeholder="请选择运输方式" filterable clearable allow-create>
+          <el-option label="双方协商" value="双方协商" />
+          <el-option label="由甲方到乙方仓库自提货" value="由甲方到乙方仓库自提货" />
+          <el-option label="乙方送到" value="乙方送到" />
+          <el-option label="甲方自提" value="甲方自提" />
+          <el-option label="乙方自提" value="乙方自提" />
+        </el-select>
       </el-form-item>
 
       <el-form-item label="法人代表:">
@@ -117,9 +117,6 @@ const handleTemplateTypeChange = (templateType) => {
 
 // 验证规则
 const rules = reactive({
-  deliveryMethod: [
-    { required: true, message: '请选择运输方式', trigger: 'change' }
-  ],
   templateType: [
     { required: true, message: '请选择合同模板', trigger: 'change' }
   ],
@@ -149,6 +146,9 @@ const rules = reactive({
   ],
   bankAccount: [
     { required: true, message: '请输入银行账号', trigger: 'blur' }
+  ],
+  deliveryMethod: [
+    { required: true, message: '请选择运输方式', trigger: 'change' }
   ],
 })
 
